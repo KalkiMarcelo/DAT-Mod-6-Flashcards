@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Science Test Flashcards</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app" aria-labelledby="appTitle">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Study mode</p>
+        <h1 id="appTitle">Data Science Test Flashcards</h1>
+      </div>
+
+      <button class="icon-button" id="themeBtn" type="button" aria-label="Toggle dark mode">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+      </button>
+    </header>
+
+    <section class="status-panel" aria-label="Study progress">
+      <div class="status-row">
+        <span id="progressText">Card 1 of 15</span>
+        <span id="progressPercent">0%</span>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="score-row">
+        <span class="score" id="knownCount">Known: 0/15</span>
+        <button class="text-button" id="resetScoreBtn" type="button">Reset Score</button>
+      </div>
+    </section>
+
+    <section class="card-stage" aria-live="polite">
+      <div class="flashcard" id="flashcard">
+        <article class="card-face card-front">
+          <p class="label">Question</p>
+          <p class="card-text" id="question"></p>
+        </article>
+
+        <article class="card-face card-back">
+          <p class="label">Answer</p>
+          <p class="card-text answer-text" id="answer"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Flashcard controls">
+      <button class="button secondary" id="prevBtn" type="button">Previous</button>
+      <button class="button primary" id="revealBtn" type="button">Reveal Answer</button>
+      <button class="button secondary" id="nextBtn" type="button">Next</button>
+      <button class="button secondary" id="shuffleBtn" type="button">Shuffle</button>
+      <button class="button success" id="knownBtn" type="button">Mark as Known</button>
+    </section>
+
+    <footer class="shortcut-hint">
+      <strong>Shortcuts:</strong> Left = Previous, Right = Next, Space/Enter = Reveal, S = Shuffle, D = Dark Mode, K = Known
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

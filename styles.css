@@ -1,0 +1,325 @@
+:root {
+  color-scheme: light;
+  --bg-start: #eff6ff;
+  --bg-mid: #f8fbff;
+  --bg-end: #e8fff6;
+  --surface: rgba(255, 255, 255, 0.9);
+  --surface-strong: #ffffff;
+  --text: #111827;
+  --muted: #5b677a;
+  --border: rgba(121, 145, 178, 0.28);
+  --primary: #2563eb;
+  --primary-strong: #1d4ed8;
+  --success: #0f9f6e;
+  --success-strong: #047857;
+  --shadow: 0 24px 70px rgba(31, 72, 125, 0.18);
+  --button-shadow: 0 10px 28px rgba(37, 99, 235, 0.22);
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --transition: 180ms ease;
+}
+
+body.dark {
+  color-scheme: dark;
+  --bg-start: #111827;
+  --bg-mid: #172033;
+  --bg-end: #042f2e;
+  --surface: rgba(17, 24, 39, 0.82);
+  --surface-strong: #182235;
+  --text: #f8fafc;
+  --muted: #a8b3c7;
+  --border: rgba(226, 232, 240, 0.14);
+  --primary: #60a5fa;
+  --primary-strong: #3b82f6;
+  --success: #34d399;
+  --success-strong: #10b981;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+  --button-shadow: 0 10px 30px rgba(96, 165, 250, 0.24);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(37, 99, 235, 0.2), transparent 32%),
+    linear-gradient(135deg, var(--bg-start), var(--bg-mid) 46%, var(--bg-end));
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  transition: background 300ms ease, color var(--transition);
+}
+
+button,
+.card-face,
+.status-panel,
+.shortcut-hint {
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition),
+    color var(--transition),
+    opacity var(--transition),
+    transform var(--transition);
+}
+
+.app {
+  width: min(100%, 820px);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1;
+}
+
+.icon-button {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  font-size: 1.25rem;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+}
+
+.icon-button:hover {
+  box-shadow: 0 0 24px rgba(96, 165, 250, 0.45);
+  transform: translateY(-2px);
+}
+
+.status-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  backdrop-filter: blur(18px);
+}
+
+.status-row,
+.score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.progress-track {
+  height: 12px;
+  margin: 14px 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(121, 145, 178, 0.22);
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary), var(--success));
+  box-shadow: 0 0 20px rgba(37, 99, 235, 0.38);
+  transition: width 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.score {
+  color: var(--text);
+}
+
+.text-button {
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  padding: 6px 0;
+}
+
+.text-button:hover {
+  color: var(--primary-strong);
+  text-shadow: 0 0 16px rgba(96, 165, 250, 0.32);
+}
+
+.card-stage {
+  min-height: 360px;
+  margin: 22px 0;
+  perspective: 1400px;
+}
+
+.flashcard {
+  position: relative;
+  width: 100%;
+  min-height: 360px;
+  transform-style: preserve-3d;
+  transition: transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.flashcard.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(26px, 6vw, 54px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-strong);
+  box-shadow: var(--shadow);
+  backface-visibility: hidden;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+}
+
+.label {
+  margin: 0 0 16px;
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.card-text {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.35rem, 4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.answer-text {
+  color: var(--success-strong);
+}
+
+body.dark .answer-text {
+  color: var(--success);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.button {
+  min-height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 900;
+  padding: 12px 16px;
+  white-space: nowrap;
+}
+
+.button:hover:not(:disabled) {
+  box-shadow: var(--button-shadow), 0 0 22px rgba(52, 211, 153, 0.18);
+  transform: translateY(-2px);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+  color: #ffffff;
+}
+
+.secondary {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.success {
+  background: linear-gradient(135deg, var(--success), var(--success-strong));
+  color: #ffffff;
+}
+
+.shortcut-hint {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.shortcut-hint strong {
+  color: var(--text);
+}
+
+@media (max-width: 720px) {
+  body {
+    align-items: flex-start;
+    padding: 18px;
+  }
+
+  .app-header {
+    align-items: flex-start;
+  }
+
+  .status-row,
+  .score-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .card-stage,
+  .flashcard,
+  .card-face {
+    min-height: 400px;
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .button {
+    width: 100%;
+  }
+}
